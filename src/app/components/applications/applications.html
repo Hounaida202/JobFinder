@@ -1,0 +1,52 @@
+<div class="applications-container">
+  <h2>Mes Candidatures</h2>
+
+  <div
+    *ngFor="let app of applications"
+    class="app-card"
+    [ngClass]="'statut-' + app.status">
+
+    <div class="app-card-body">
+
+      <!-- Header : titre + badge statut -->
+      <div class="app-card-header">
+        <div>
+          <h3>{{ app.title }}</h3>
+          <p class="app-meta">{{ app.company }} — {{ app.location }}</p>
+        </div>
+        <span class="statut-badge" [ngClass]="app.status">
+          {{ app.status === 'en_attente' ? 'En attente' : app.status === 'accepte' ? 'Accepté' : 'Refusé' }}
+        </span>
+      </div>
+
+      <!-- Sélecteur de statut -->
+      <div class="app-status-row">
+        <label>Modifier le statut :</label>
+        <select [(ngModel)]="app.status" (change)="updateStatus(app)">
+          <option value="en_attente">En attente</option>
+          <option value="accepte">Accepté</option>
+          <option value="refuse">Refusé</option>
+        </select>
+      </div>
+
+      <!-- Note -->
+      <textarea
+        [(ngModel)]="app.notes"
+        (blur)="updateNotes(app)"
+        placeholder="Ajouter une note...">
+      </textarea>
+
+    </div>
+
+    <!-- Footer : bouton supprimer -->
+    <div class="app-card-footer">
+      <button class="btn-supprimer" (click)="remove(app.id)">Supprimer</button>
+    </div>
+
+  </div>
+
+  <div *ngIf="applications.length === 0" class="empty-message">
+    Aucune candidature suivie.
+  </div>
+
+</div>

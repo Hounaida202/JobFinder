@@ -1,0 +1,13 @@
+<div class="container">
+
+  <input type="text" placeholder="Search by title or city"
+         (input)="onSearch($event)" />
+
+  <app-job-list [jobs]="filteredJobs()"></app-job-list>
+
+  <div class="pagination">
+    <button (click)="prev()" [disabled]="page() === 1">Previous</button>
+    <button (click)="next()" [disabled]="isLastPage()">Next</button>
+  </div>
+
+</div>

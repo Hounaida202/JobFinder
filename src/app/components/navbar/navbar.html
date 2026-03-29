@@ -1,0 +1,16 @@
+<nav>
+  <a routerLink="/">Jobs</a>
+
+  <ng-container *ngIf="auth.isLoggedIn(); else guest">
+    <a routerLink="/favorites">Favoris</a>
+    <a routerLink="/applications">Candidatures</a>
+    <a routerLink="/profile">Profile</a>
+
+    <button (click)="logout()">Logout</button>
+  </ng-container>
+
+  <ng-template #guest>
+    <a routerLink="/login">Login</a>
+    <a routerLink="/signup">Register</a>
+  </ng-template>
+</nav>

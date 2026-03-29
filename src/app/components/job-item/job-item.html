@@ -1,0 +1,36 @@
+<div class="card">
+  <h3>{{ job?.name }}</h3>
+  <p><strong>Entreprise:</strong> {{ job?.company?.name }}</p>
+  <p><strong>Localisation:</strong> {{ locations }}</p>
+  <p><strong>Date de publication:</strong> {{ publicationDate }}</p>
+  <p><strong>Description:</strong> {{ shortDescription }}</p>
+  <p *ngIf="salary"><strong>Salaire:</strong> {{ salary }}</p>
+
+  <div class="actions">
+    <button class="btn-voir" (click)="openOffer()">
+      Voir l'offre complète
+    </button>
+
+    <button
+      *ngIf="auth.isLoggedIn() && !isFavorite"
+      class="btn-favori"
+      (click)="addToFavorites()">
+      Ajouter aux favoris
+    </button>
+
+    <span *ngIf="isFavorite" class="badge-favori">
+      ❤️ Déjà en favori
+    </span>
+
+    <button
+      *ngIf="auth.isLoggedIn()"
+      class="btn-candidature"
+      [disabled]="isAlreadyApplied"
+      (click)="followApplication()">
+      {{ isAlreadyApplied ? 'Déjà suivie' : 'Suivre cette candidature' }}
+    </button>
+
+    
+
+  </div>
+</div>

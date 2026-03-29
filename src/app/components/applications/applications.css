@@ -1,0 +1,168 @@
+.applications-container {
+  max-width: 760px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.applications-container h2 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+/* ── Card ── */
+.app-card {
+  background-color: #ffffff;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  border-left: 4px solid #3b5bdb;
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.07);
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+
+.app-card:hover {
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.11);
+}
+
+/* Couleur de la bordure gauche selon le statut */
+.app-card.statut-en_attente { border-left-color: #f59f00; }
+.app-card.statut-accepte    { border-left-color: #2f9e44; }
+.app-card.statut-refuse     { border-left-color: #e03131; }
+
+.app-card-body {
+  padding: 18px 22px;
+}
+
+/* ── Header de la card ── */
+.app-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 14px;
+  gap: 12px;
+}
+
+.app-card-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.app-meta {
+  font-size: 13px;
+  color: #888;
+  margin-top: 3px;
+}
+
+/* ── Badge statut ── */
+.statut-badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.statut-badge.en_attente { background-color: #fff3cd; color: #856404; }
+.statut-badge.accepte    { background-color: #d3f9d8; color: #1a7431; }
+.statut-badge.refuse     { background-color: #ffe3e3; color: #c92a2a; }
+
+/* ── Ligne statut + select ── */
+.app-status-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.app-status-row label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #555;
+  white-space: nowrap;
+}
+
+.app-status-row select {
+  padding: 6px 10px;
+  font-size: 13px;
+  border: 1px solid #d8d8d8;
+  border-radius: 6px;
+  outline: none;
+  background-color: #fafafa;
+  color: #333;
+  cursor: pointer;
+  transition: border-color 0.15s;
+  max-width: 180px;
+}
+
+.app-status-row select:focus {
+  border-color: #3b5bdb;
+  box-shadow: 0 0 0 2px rgba(59, 91, 219, 0.1);
+}
+
+/* ── Textarea ── */
+.app-card textarea {
+  width: 100%;
+  min-height: 72px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-family: inherit;
+  border: 1px solid #e0e0e0;
+  border-radius: 7px;
+  outline: none;
+  color: #333;
+  background-color: #fafafa;
+  resize: vertical;
+  box-sizing: border-box;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.app-card textarea:focus {
+  border-color: #3b5bdb;
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(59, 91, 219, 0.08);
+}
+
+.app-card textarea::placeholder {
+  color: #bbb;
+}
+
+/* ── Footer card ── */
+.app-card-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 10px 22px;
+  background-color: #fafafa;
+  border-top: 1px solid #f0f0f0;
+}
+
+.btn-supprimer {
+  padding: 7px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  background-color: transparent;
+  color: #e03131;
+  border: 1px solid #e03131;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.btn-supprimer:hover {
+  background-color: #e03131;
+  color: #fff;
+}
+
+/* ── Empty state ── */
+.empty-message {
+  text-align: center;
+  padding: 60px 20px;
+  color: #bbb;
+  font-size: 15px;
+}

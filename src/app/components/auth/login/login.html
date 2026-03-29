@@ -1,0 +1,13 @@
+<div class="login-wrapper">
+  <div class="login-card">
+    <h2>Connexion</h2>
+    <form (ngSubmit)="login()">
+      <input [(ngModel)]="email" name="email" placeholder="Email" required />
+      <input [(ngModel)]="password" name="password" type="password" placeholder="Mot de passe" required />
+      <button type="submit">Se connecter</button>
+    </form>
+    <div class="login-footer">
+      Pas encore de compte ? <a routerLink="/signup">S'inscrire</a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,18 @@
+<div class="container">
+  <h2>Mes Favoris</h2>
+
+  <div *ngFor="let fav of favorites">
+    <div class="fav-card">
+      <h3>{{ fav.title }}</h3>
+      <p><strong>Entreprise:</strong> {{ fav.company }}</p>
+      <p><strong>Localisation:</strong> {{ fav.location }}</p>
+      <button class="btn-supprimer" (click)="removeFromFavorites(fav.id)">
+        Supprimer des favoris
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="favorites.length === 0" class="empty-message">
+    Aucun favori ajouté.
+  </div>
+</div>
